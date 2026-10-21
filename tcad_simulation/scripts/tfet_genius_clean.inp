@@ -1,0 +1,60 @@
+GLOBAL    LatticeTemp=300 DopingScale=1e18 Z.Width=1.0
+
+MESH      Type=S_Quad4
+
+X.MESH    WIDTH=0.040  N.SPACES=8
+X.MESH    WIDTH=0.010  N.SPACES=10
+X.MESH    WIDTH=0.010  N.SPACES=10
+X.MESH    WIDTH=0.030  N.SPACES=15
+X.MESH    WIDTH=0.010  N.SPACES=10
+X.MESH    WIDTH=0.010  N.SPACES=5
+X.MESH    WIDTH=0.040  N.SPACES=8
+
+Y.MESH    DEPTH=0.003  N.SPACES=3
+Y.MESH    DEPTH=0.010  N.SPACES=20
+
+REGION    Label=Si  Material=Si
+REGION    Label=Ox  Material=SiO2  IY.MIN=0 IY.MAX=3
+
+FACE      Label=GATE    Location=Top    X.MIN=0.05 X.MAX=0.10
+FACE      Label=SOURCE  Location=Left   Y.MIN=0.003 Y.MAX=0.013
+FACE      Label=DRAIN   Location=Right  Y.MIN=0.003 Y.MAX=0.013
+
+DOPING    Type=Analytic
+PROFILE   Type=Uniform Ion=Acceptor N.PEAK=1E20 X.MIN=0.00 X.MAX=0.05 Y.TOP=0.003 Y.BOTTOM=0.013
+PROFILE   Type=Uniform Ion=Acceptor N.PEAK=1E15 X.MIN=0.05 X.MAX=0.10 Y.TOP=0.003 Y.BOTTOM=0.013
+PROFILE   Type=Uniform Ion=Donor    N.PEAK=5E18 X.MIN=0.10 X.MAX=0.15 Y.TOP=0.003 Y.BOTTOM=0.013
+
+BOUNDARY  ID=SOURCE  Type=OhmicContact
+BOUNDARY  ID=DRAIN   Type=OhmicContact
+BOUNDARY  ID=GATE    Type=GateContact  WorkFunction=4.5
+
+METHOD    Type=Poisson NS=Basic
+SOLVE
+EXPORT    CGNSFile=tfet_init.cgns VTKFile=tfet_init.vtu
+
+MODEL     Region=Si  BandBandTunneling=Local  Fermi=true
+
+METHOD    Type=DDML1 NS=LineSearch LS=LU Damping=Potential
+SOLVE     Type=EQUILIBRIUM
+
+SOLVE     Type=DCSWEEP VScan=DRAIN VStart=0.0 VStep=0.1 VStop=0.5
+
+EXPORT    CGNSFile=tfet_off.cgns VTKFile=tfet_off.vtu
+
+SOLVE     Type=DCSWEEP VScan=GATE VStart=0.0 VStep=0.05 VStop=1.0 out.prefix=tfet_idvg
+
+EXPORT    CGNSFile=tfet_on.cgns VTKFile=tfet_on.vtu
+
+SOLVE     Type=DCSWEEP VScan=DRAIN VStart=0.5 VStep=-0.1 VStop=0.0
+SOLVE     Type=DCSWEEP VScan=DRAIN VStart=0.0 VStep=0.05 VStop=1.0 out.prefix=tfet_idvd_vg10
+
+SOLVE     Type=DCSWEEP VScan=GATE VStart=1.0 VStep=-0.1 VStop=0.8
+SOLVE     Type=DCSWEEP VScan=DRAIN VStart=1.0 VStep=-0.1 VStop=0.0
+SOLVE     Type=DCSWEEP VScan=DRAIN VStart=0.0 VStep=0.05 VStop=1.0 out.prefix=tfet_idvd_vg08
+
+SOLVE     Type=DCSWEEP VScan=GATE VStart=0.8 VStep=-0.1 VStop=0.6
+SOLVE     Type=DCSWEEP VScan=DRAIN VStart=1.0 VStep=-0.1 VStop=0.0
+SOLVE     Type=DCSWEEP VScan=DRAIN VStart=0.0 VStep=0.05 VStop=1.0 out.prefix=tfet_idvd_vg06
+
+END

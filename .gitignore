@@ -1,0 +1,4 @@
+*.log
+*.inp.log
+*~
+__pycache__/

@@ -1,0 +1,43 @@
+#==============================================================================
+# Genius / Cogenda Visual TCAD
+# STEP 3 : Id-Vd output curves for Vg = 0.6, 0.8, 1.0 V
+# Run STEP 1 first (needs tfet_init.cgns in the same folder)
+#==============================================================================
+
+GLOBAL    T=300 DopingScale=1e18 Z.Width=1.0
+
+#------------------------------------------------------------------ Vg = 0.6 V
+IMPORT    CGNSFile=tfet_init.cgns
+BOUNDARY  ID=SOURCE Type=Ohmic
+BOUNDARY  ID=DRAIN  Type=Ohmic
+BOUNDARY  ID=GATE   Type=Gate Work=4.5
+MODEL     Region=Si H.Mob=true BandBandTunneling=true BandGapNarrowing=true
+PMI       Region=Si Type=Band print=1 real<TAUN0>=1e-7 real<TAUP0>=1e-7
+METHOD    Type=DDML1 NS=LineSearch LS=LU Damping=Potential
+SOLVE     Type=EQ
+SOLVE     Type=DCSWEEP Vscan=GATE  Vstart=0.0 Vstep=0.1  Vstop=0.6
+SOLVE     Type=DCSWEEP Vscan=DRAIN Vstart=0.0 Vstep=0.05 Vstop=1.0 out.prefix=tfet_idvd_vg06
+
+#------------------------------------------------------------------ Vg = 0.8 V
+IMPORT    CGNSFile=tfet_init.cgns
+BOUNDARY  ID=SOURCE Type=Ohmic
+BOUNDARY  ID=DRAIN  Type=Ohmic
+BOUNDARY  ID=GATE   Type=Gate Work=4.5
+MODEL     Region=Si H.Mob=true BandBandTunneling=true BandGapNarrowing=true
+PMI       Region=Si Type=Band print=1 real<TAUN0>=1e-7 real<TAUP0>=1e-7
+METHOD    Type=DDML1 NS=LineSearch LS=LU Damping=Potential
+SOLVE     Type=EQ
+SOLVE     Type=DCSWEEP Vscan=GATE  Vstart=0.0 Vstep=0.1  Vstop=0.8
+SOLVE     Type=DCSWEEP Vscan=DRAIN Vstart=0.0 Vstep=0.05 Vstop=1.0 out.prefix=tfet_idvd_vg08
+
+#------------------------------------------------------------------ Vg = 1.0 V
+IMPORT    CGNSFile=tfet_init.cgns
+BOUNDARY  ID=SOURCE Type=Ohmic
+BOUNDARY  ID=DRAIN  Type=Ohmic
+BOUNDARY  ID=GATE   Type=Gate Work=4.5
+MODEL     Region=Si H.Mob=true BandBandTunneling=true BandGapNarrowing=true
+PMI       Region=Si Type=Band print=1 real<TAUN0>=1e-7 real<TAUP0>=1e-7
+METHOD    Type=DDML1 NS=LineSearch LS=LU Damping=Potential
+SOLVE     Type=EQ
+SOLVE     Type=DCSWEEP Vscan=GATE  Vstart=0.0 Vstep=0.1  Vstop=1.0
+SOLVE     Type=DCSWEEP Vscan=DRAIN Vstart=0.0 Vstep=0.05 Vstop=1.0 out.prefix=tfet_idvd_vg10

@@ -1,0 +1,92 @@
+#==============================================================================
+# Genius / Cogenda Visual TCAD  -  ALL-IN-ONE n-type TFET (single file)
+# Single-gate SOI TFET.   Units: um
+#   Source p+ : x = 0.00 - 0.05      1e20  (acceptor)
+#   Channel   : x = 0.05 - 0.10      1e15  (acceptor, lightly doped)
+#   Drain  n+ : x = 0.10 - 0.15      5e18  (donor)
+#   Gate oxide 3 nm (top)  |  Si body 10 nm
+# Outputs:
+#   tfet_init.cgns / .vtu      structure, doping, mesh
+#   tfet_off.cgns  / .vtu      OFF state (Vg=0, Vd=0.5)  -> band diagram
+#   tfet_idvg*                 Id-Vg transfer curve (Vd=0.5 V)
+#   tfet_on.cgns   / .vtu      ON state (Vg=1, Vd=0.5)   -> band diagram
+#   tfet_idvd_vg10*            Id-Vd output curve at Vg=1.0 V (Vd 0.5 -> 1.5 V)
+#==============================================================================
+
+GLOBAL    T=300 DopingScale=1e18 Z.Width=1.0
+
+#------------------------------------------------------------------------------
+# MESH  (fine near the tunnelling junction at x = 0.05)
+MESH      Type = S_Quad4
+
+X.MESH    WIDTH=0.040  N.SPACES=8
+X.MESH    WIDTH=0.010  N.SPACES=10
+X.MESH    WIDTH=0.010  N.SPACES=10
+X.MESH    WIDTH=0.030  N.SPACES=15
+X.MESH    WIDTH=0.010  N.SPACES=10
+X.MESH    WIDTH=0.010  N.SPACES=5
+X.MESH    WIDTH=0.040  N.SPACES=8
+
+Y.MESH    DEPTH=0.003  N.SPACES=3
+Y.MESH    DEPTH=0.010  N.SPACES=20
+
+#------------------------------------------------------------------------------
+# REGIONS and ELECTRODES
+REGION    Label=Si    Material=Si
+REGION    Label=Ox    Material=Ox   IY.MIN=0 IY.MAX=3
+
+FACE      Label=GATE   Location=Top   X.MIN=0.05 X.MAX=0.10
+FACE      Label=SOURCE Location=Left  Y.MIN=0.003 Y.MAX=0.013
+FACE      Label=DRAIN  Location=Right Y.MIN=0.003 Y.MAX=0.013
+
+#------------------------------------------------------------------------------
+# DOPING (cm^-3)  --- edit these three lines to change your doping
+DOPING    Type=Analytic
+PROFILE   Type=Uniform Ion=Acceptor N.PEAK=1E20 X.MIN=0.00 X.MAX=0.05 Y.TOP=0.003 Y.BOTTOM=0.013
+PROFILE   Type=Uniform Ion=Acceptor N.PEAK=1E15 X.MIN=0.05 X.MAX=0.10 Y.TOP=0.003 Y.BOTTOM=0.013
+PROFILE   Type=Uniform Ion=Donor    N.PEAK=5E18 X.MIN=0.10 X.MAX=0.15 Y.TOP=0.003 Y.BOTTOM=0.013
+
+#------------------------------------------------------------------------------
+# BOUNDARY CONDITIONS
+BOUNDARY  ID=SOURCE Type=Ohmic
+BOUNDARY  ID=DRAIN  Type=Ohmic
+BOUNDARY  ID=GATE   Type=Gate Work=4.5
+
+#------------------------------------------------------------------------------
+# Initial Poisson solution + export structure
+METHOD    Type=Poisson NS=Basic
+SOLVE
+EXPORT    CGNSFILE=tfet_init.cgns VTKFILE=tfet_init.vtu
+
+#------------------------------------------------------------------------------
+# PHYSICS
+MODEL     Region=Si H.Mob=false
+PMI       Region=Si Type=Band print=1 real<TAUN0>=1e-7 real<TAUP0>=1e-7
+
+# >>> band-to-band tunnelling : THE ONLY LINE NOT CHECKED AGAINST A COGENDA EXAMPLE <<<
+# >>> (it is what makes this a TFET; keyword per Genius MODEL card)                 <<<
+MODEL     Region=Si BandBandTunneling=true
+
+# Drift-diffusion solver
+METHOD    Type=DDML1 NS=LineSearch LS=LU Damping=Potential
+SOLVE     Type=EQ
+
+#------------------------------------------------------------------------------
+# Apply drain bias  Vd = 0.5 V
+SOLVE     Type=DCSWEEP Vscan=DRAIN Vstart=0.0 Vstep=0.1 Vstop=0.5
+
+# OFF-state structure (Vg = 0 V)
+EXPORT    CGNSFILE=tfet_off.cgns VTKFILE=tfet_off.vtu
+
+#------------------------------------------------------------------------------
+# TRANSFER CURVE  Id-Vg  (Vg: 0 -> 1 V)
+SOLVE     Type=DCSWEEP Vscan=GATE Vstart=0.0 Vstep=0.05 Vstop=1.0 out.prefix=tfet_idvg
+
+# ON-state structure (Vg = 1 V)
+EXPORT    CGNSFILE=tfet_on.cgns VTKFILE=tfet_on.vtu
+
+#------------------------------------------------------------------------------
+# OUTPUT CURVE  Id-Vd  at Vg = 1.0 V  (gate is still at 1 V from the sweep)
+SOLVE     Type=DCSWEEP Vscan=DRAIN Vstart=0.5 Vstep=0.05 Vstop=1.5 out.prefix=tfet_idvd_vg10
+
+END

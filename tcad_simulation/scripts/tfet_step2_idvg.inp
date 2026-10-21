@@ -1,0 +1,35 @@
+#==============================================================================
+# Genius / Cogenda Visual TCAD
+# STEP 2 : Id-Vg transfer curve (Vds = 0.5 V) + OFF/ON state band diagrams
+# Run STEP 1 first (needs tfet_init.cgns in the same folder)
+#==============================================================================
+
+GLOBAL    T=300 DopingScale=1e18 Z.Width=1.0
+
+IMPORT    CGNSFile=tfet_init.cgns
+
+BOUNDARY  ID=SOURCE Type=Ohmic
+BOUNDARY  ID=DRAIN  Type=Ohmic
+BOUNDARY  ID=GATE   Type=Gate Work=4.5
+
+#------------------------------------------------------------------------------
+# Physical models: BTBT is what makes this a TFET
+MODEL     Region=Si H.Mob=true BandBandTunneling=true BandGapNarrowing=true
+PMI       Region=Si Type=Band print=1 real<TAUN0>=1e-7 real<TAUP0>=1e-7
+
+#------------------------------------------------------------------------------
+# Solver
+METHOD    Type=DDML1 NS=LineSearch LS=LU Damping=Potential
+SOLVE     Type=EQ
+
+# apply drain bias Vds = 0.5 V
+SOLVE     Type=DCSWEEP Vscan=DRAIN Vstart=0.0 Vstep=0.1 Vstop=0.5
+
+# OFF-state (Vg = 0 V) structure for band diagram
+EXPORT    CGNSFILE=tfet_off.cgns VTKFILE=tfet_off.vtu
+
+# transfer curve: Vg = 0 -> 1 V
+SOLVE     Type=DCSWEEP Vscan=GATE Vstart=0.0 Vstep=0.05 Vstop=1.0 out.prefix=tfet_idvg
+
+# ON-state (Vg = 1 V) structure
+EXPORT    CGNSFILE=tfet_on.cgns VTKFILE=tfet_on.vtu

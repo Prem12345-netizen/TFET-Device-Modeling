@@ -1,0 +1,58 @@
+#==============================================================================
+# Genius / Cogenda Visual TCAD
+# STEP 1 : build n-type TFET structure, set doping, solve equilibrium
+# Single-gate SOI TFET.   Units: um
+#   Source p+ : x = 0.00 - 0.05      doping 1e20  (acceptor)
+#   Channel   : x = 0.05 - 0.10      doping 1e15  (acceptor, lightly doped)
+#   Drain  n+ : x = 0.10 - 0.15      doping 5e18  (donor)
+#   Gate oxide (top) 3 nm  |  Si body 10 nm
+# Edit the PROFILE lines below to change your doping.
+#==============================================================================
+
+GLOBAL    T=300 DopingScale=1e18 Z.Width=1.0
+
+#------------------------------------------------------------------------------
+# Mesh (fine at the source-channel tunnelling junction, x = 0.05)
+MESH      Type = S_Quad4
+
+X.MESH    WIDTH=0.040  N.SPACES=8
+X.MESH    WIDTH=0.010  N.SPACES=10
+X.MESH    WIDTH=0.010  N.SPACES=10
+X.MESH    WIDTH=0.030  N.SPACES=15
+X.MESH    WIDTH=0.010  N.SPACES=10
+X.MESH    WIDTH=0.010  N.SPACES=5
+X.MESH    WIDTH=0.040  N.SPACES=8
+
+Y.MESH    DEPTH=0.003  N.SPACES=3
+Y.MESH    DEPTH=0.010  N.SPACES=20
+
+#------------------------------------------------------------------------------
+# Regions: silicon everywhere, top part is gate oxide
+REGION    Label=Si    Material=Si
+REGION    Label=Ox    Material=Ox   IY.MIN=0 IY.MAX=3
+
+# Electrodes
+FACE      Label=GATE   Location=Top   X.MIN=0.05 X.MAX=0.10
+FACE      Label=SOURCE Location=Left  Y.MIN=0.003 Y.MAX=0.013
+FACE      Label=DRAIN  Location=Right Y.MIN=0.003 Y.MAX=0.013
+
+#------------------------------------------------------------------------------
+# DOPING  (cm^-3)  --- change here
+DOPING    Type=Analytic
+PROFILE   Type=Uniform Ion=Acceptor N.PEAK=1E20 X.MIN=0.00 X.MAX=0.05 Y.TOP=0.003 Y.BOTTOM=0.013
+PROFILE   Type=Uniform Ion=Acceptor N.PEAK=1E15 X.MIN=0.05 X.MAX=0.10 Y.TOP=0.003 Y.BOTTOM=0.013
+PROFILE   Type=Uniform Ion=Donor    N.PEAK=5E18 X.MIN=0.10 X.MAX=0.15 Y.TOP=0.003 Y.BOTTOM=0.013
+
+#------------------------------------------------------------------------------
+# Boundary conditions
+BOUNDARY  ID=SOURCE Type=Ohmic
+BOUNDARY  ID=DRAIN  Type=Ohmic
+BOUNDARY  ID=GATE   Type=Gate Work=4.5
+
+#------------------------------------------------------------------------------
+# Equilibrium solution with Poisson solver
+METHOD    Type=Poisson NS=Basic
+SOLVE
+
+# Export structure (open the .cgns / .vtu in Visual TCAD to view doping, mesh)
+EXPORT    CGNSFILE=tfet_init.cgns VTKFILE=tfet_init.vtu

@@ -1,0 +1,30 @@
+# do global settings
+Global T=300 DopingScale=1.0000000000000000e+20 Z.Width=1
+ 
+# do import source
+Import TIFFile=tfet.tif
+ 
+# do boundary settings
+Contact ID="gate1" Type=gatecontact workfunction=4.6
+Contact ID="gate2" Type=gatecontact workfunction=4.6
+ 
+# do interconnection
+INTERCONNECT ID=gate conn="gate1" conn="gate2" float=false
+ 
+# do region settings
+Model Region=sub bbt=Local fermi=true h.mob=false
+PMI Region=sub Type=band Model=Default real<A.BTBT>=8.92e+22 real<B.BTBT>=2.25e+07 Print=1
+PMI Region=sub Type=mobility Model=Lombardi Print=1
+ 
+VSource Type=VDC ID=DrainConst VConst=1
+VSource Type=VDC ID=sourceConst VConst=0
+Method Type=Poisson damping=Potential ns=Basic
+Solve
+Method Type="DDML1" NS=Basic ls=MUMPS
+Solve Type=DC Label="ramp1" VScan=Drain VStart=0 VStop=1 VStep=0.02 out.prefix="ramp1"
+Attach Electrode=Drain Vapp=DrainConst
+Attach Electrode=source Vapp=sourceConst
+#Hook Load=vtk
+Solve Type=DC Label=result VScan=gate VStart=0 VStop=1.5 VStep=0.01 out.prefix=result
+Export VtkFile="result.vtu" CgnsFile="result.cgns"
+

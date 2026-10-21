@@ -1,0 +1,507 @@
+<Device2D>
+  <DrawingItems>
+    <PolylineItem>
+      <role>
+        <qvString>DrawingRole</qvString>
+      </role>
+      <pos>
+        <qvPoint>0 0</qvPoint>
+      </pos>
+      <points>
+        <qvList>
+          <qvPoint>-40 0</qvPoint>
+          <qvPoint>40 0</qvPoint>
+          <qvPoint>40 10</qvPoint>
+          <qvPoint>-40 10</qvPoint>
+          <qvPoint>-40 0</qvPoint>
+        </qvList>
+      </points>
+    </PolylineItem>
+    <PolylineItem>
+      <role>
+        <qvString>DrawingRole</qvString>
+      </role>
+      <pos>
+        <qvPoint>0 0</qvPoint>
+      </pos>
+      <points>
+        <qvList>
+          <qvPoint>-40 0</qvPoint>
+          <qvPoint>-43 0</qvPoint>
+          <qvPoint>-43 10</qvPoint>
+          <qvPoint>-40 10</qvPoint>
+          <qvPoint>-40 0</qvPoint>
+        </qvList>
+      </points>
+    </PolylineItem>
+    <PolylineItem>
+      <role>
+        <qvString>DrawingRole</qvString>
+      </role>
+      <pos>
+        <qvPoint>0 0</qvPoint>
+      </pos>
+      <points>
+        <qvList>
+          <qvPoint>40 0</qvPoint>
+          <qvPoint>43 0</qvPoint>
+          <qvPoint>43 10</qvPoint>
+          <qvPoint>40 10</qvPoint>
+          <qvPoint>40 0</qvPoint>
+        </qvList>
+      </points>
+    </PolylineItem>
+    <PolylineItem>
+      <role>
+        <qvString>DrawingRole</qvString>
+      </role>
+      <pos>
+        <qvPoint>0 0</qvPoint>
+      </pos>
+      <points>
+        <qvList>
+          <qvPoint>-43 10</qvPoint>
+          <qvPoint>43 10</qvPoint>
+          <qvPoint>43 14</qvPoint>
+          <qvPoint>-43 14</qvPoint>
+          <qvPoint>-43 10</qvPoint>
+        </qvList>
+      </points>
+    </PolylineItem>
+    <PolylineItem>
+      <role>
+        <qvString>DrawingRole</qvString>
+      </role>
+      <pos>
+        <qvPoint>0 0</qvPoint>
+      </pos>
+      <points>
+        <qvList>
+          <qvPoint>-43 0</qvPoint>
+          <qvPoint>43 0</qvPoint>
+          <qvPoint>43 -4</qvPoint>
+          <qvPoint>-43 -4</qvPoint>
+          <qvPoint>-43 0</qvPoint>
+        </qvList>
+      </points>
+    </PolylineItem>
+    <PolylineItem>
+      <role>
+        <qvString>DrawingRole</qvString>
+      </role>
+      <pos>
+        <qvPoint>0 0</qvPoint>
+      </pos>
+      <points>
+        <qvList>
+          <qvPoint>-15 -4</qvPoint>
+          <qvPoint>15 -4</qvPoint>
+          <qvPoint>15 -2</qvPoint>
+          <qvPoint>-15 -2</qvPoint>
+          <qvPoint>-15 -4</qvPoint>
+        </qvList>
+      </points>
+    </PolylineItem>
+    <PolylineItem>
+      <role>
+        <qvString>DrawingRole</qvString>
+      </role>
+      <pos>
+        <qvPoint>0 0</qvPoint>
+      </pos>
+      <points>
+        <qvList>
+          <qvPoint>-15 14</qvPoint>
+          <qvPoint>15 14</qvPoint>
+          <qvPoint>15 12</qvPoint>
+          <qvPoint>-15 12</qvPoint>
+          <qvPoint>-15 14</qvPoint>
+        </qvList>
+      </points>
+    </PolylineItem>
+  </DrawingItems>
+  <LabelItems>
+    <RegionLabelItem>
+      <role>
+        <qvString>LabelRole</qvString>
+      </role>
+      <pos>
+        <qvPoint>0 0</qvPoint>
+      </pos>
+      <point>
+        <qvPoint>-7.99549484507758 4.767874846458028</qvPoint>
+      </point>
+      <label>
+        <qvString>sub</qvString>
+      </label>
+      <material>
+        <qvString>Si</qvString>
+      </material>
+      <color>
+        <qvColor>ffffb6c1</qvColor>
+      </color>
+      <area-constraint>
+        <qvFloat>400</qvFloat>
+      </area-constraint>
+    </RegionLabelItem>
+    <RegionLabelItem>
+      <role>
+        <qvString>LabelRole</qvString>
+      </role>
+      <pos>
+        <qvPoint>0 0</qvPoint>
+      </pos>
+      <point>
+        <qvPoint>-24.84499314128944 -1.755829903978052</qvPoint>
+      </point>
+      <label>
+        <qvString>ox1</qvString>
+      </label>
+      <material>
+        <qvString>SiO2</qvString>
+      </material>
+      <color>
+        <qvColor>ff7d0505</qvColor>
+      </color>
+      <area-constraint>
+        <qvFloat>1</qvFloat>
+      </area-constraint>
+      <doping>
+        <qvBool>true</qvBool>
+      </doping>
+      <property>
+        <qvString>Nd</qvString>
+      </property>
+      <polarity>
+        <qvFloat>1</qvFloat>
+      </polarity>
+      <dose>
+        <qvFloat>1.0000000000000000e+16</qvFloat>
+      </dose>
+    </RegionLabelItem>
+    <RegionLabelItem>
+      <role>
+        <qvString>LabelRole</qvString>
+      </role>
+      <pos>
+        <qvPoint>0 0</qvPoint>
+      </pos>
+      <point>
+        <qvPoint>-22.03566529492455 11.41289437585734</qvPoint>
+      </point>
+      <label>
+        <qvString>ox2</qvString>
+      </label>
+      <material>
+        <qvString>SiO2</qvString>
+      </material>
+      <color>
+        <qvColor>ff7d0505</qvColor>
+      </color>
+      <area-constraint>
+        <qvFloat>1</qvFloat>
+      </area-constraint>
+    </RegionLabelItem>
+    <RegionLabelItem>
+      <role>
+        <qvString>LabelRole</qvString>
+      </role>
+      <pos>
+        <qvPoint>0 0</qvPoint>
+      </pos>
+      <point>
+        <qvPoint>4.468321553238268 -2.836461952082173</qvPoint>
+      </point>
+      <label>
+        <qvString>gate1</qvString>
+      </label>
+      <material>
+        <qvString>NPolySi</qvString>
+      </material>
+      <color>
+        <qvColor>ffb31585</qvColor>
+      </color>
+      <area-constraint>
+        <qvFloat>10000</qvFloat>
+      </area-constraint>
+    </RegionLabelItem>
+    <RegionLabelItem>
+      <role>
+        <qvString>LabelRole</qvString>
+      </role>
+      <pos>
+        <qvPoint>0 0</qvPoint>
+      </pos>
+      <point>
+        <qvPoint>-6.672153635116597 12.99314128943758</qvPoint>
+      </point>
+      <label>
+        <qvString>gate2</qvString>
+      </label>
+      <material>
+        <qvString>NPolySi</qvString>
+      </material>
+      <color>
+        <qvColor>ffb31585</qvColor>
+      </color>
+      <area-constraint>
+        <qvFloat>10000</qvFloat>
+      </area-constraint>
+    </RegionLabelItem>
+    <RegionLabelItem>
+      <role>
+        <qvString>LabelRole</qvString>
+      </role>
+      <pos>
+        <qvPoint>0 0</qvPoint>
+      </pos>
+      <point>
+        <qvPoint>-41.78875171467764 6.057613168724277</qvPoint>
+      </point>
+      <label>
+        <qvString>source</qvString>
+      </label>
+      <material>
+        <qvString>Al</qvString>
+      </material>
+      <color>
+        <qvColor>ff4d7f94</qvColor>
+      </color>
+      <area-constraint>
+        <qvFloat>10000</qvFloat>
+      </area-constraint>
+    </RegionLabelItem>
+    <RegionLabelItem>
+      <role>
+        <qvString>LabelRole</qvString>
+      </role>
+      <pos>
+        <qvPoint>0 0</qvPoint>
+      </pos>
+      <point>
+        <qvPoint>42.49108367626886 2.984910836762689</qvPoint>
+      </point>
+      <label>
+        <qvString>Drain</qvString>
+      </label>
+      <material>
+        <qvString>Al</qvString>
+      </material>
+      <color>
+        <qvColor>ff4d7f94</qvColor>
+      </color>
+      <area-constraint>
+        <qvFloat>10000</qvFloat>
+      </area-constraint>
+    </RegionLabelItem>
+  </LabelItems>
+  <MeshCtrlItems>
+    <MeshSizeCtrlItem>
+      <role>
+        <qvString>MeshCtrlRole</qvString>
+      </role>
+      <pos>
+        <qvPoint>0 0</qvPoint>
+      </pos>
+      <MeshCtrlLine>
+        <qvList>
+          <qvPoint>-15 0</qvPoint>
+          <qvPoint>-15 10</qvPoint>
+        </qvList>
+      </MeshCtrlLine>
+      <MeshCtrlLineDivision>
+        <qvInt>20</qvInt>
+      </MeshCtrlLineDivision>
+    </MeshSizeCtrlItem>
+  </MeshCtrlItems>
+  <ProfileItems>
+    <DopingProfileItem>
+      <role>
+        <qvString>ProfileRole</qvString>
+      </role>
+      <pos>
+        <qvPoint>0 0</qvPoint>
+      </pos>
+      <points>
+        <qvList>
+          <qvPoint>-40 0</qvPoint>
+          <qvPoint>40 0</qvPoint>
+          <qvPoint>0 10</qvPoint>
+        </qvList>
+      </points>
+      <unit_normal>
+        <qvPoint>0 1</qvPoint>
+      </unit_normal>
+      <attributes>
+        <qvMap>
+          <qvPair>
+            <qvString>baseline_center</qvString>
+            <qvPoint>0 0</qvPoint>
+          </qvPair>
+          <qvPair>
+            <qvString>baseline_length</qvString>
+            <qvFloat>80</qvFloat>
+          </qvPair>
+          <qvPair>
+            <qvString>depth</qvString>
+            <qvFloat>10</qvFloat>
+          </qvPair>
+          <qvPair>
+            <qvString>label</qvString>
+            <qvString>p</qvString>
+          </qvPair>
+          <qvPair>
+            <qvString>n.peak</qvString>
+            <qvFloat>1.0000000000000000e+16</qvFloat>
+          </qvPair>
+          <qvPair>
+            <qvString>polarity</qvString>
+            <qvFloat>-1</qvFloat>
+          </qvPair>
+          <qvPair>
+            <qvString>property</qvString>
+            <qvString>Na</qvString>
+          </qvPair>
+          <qvPair>
+            <qvString>type</qvString>
+            <qvString>Uniform</qvString>
+          </qvPair>
+          <qvPair>
+            <qvString>unit_normal</qvString>
+            <qvPoint>0 1</qvPoint>
+          </qvPair>
+        </qvMap>
+      </attributes>
+    </DopingProfileItem>
+    <DopingProfileItem>
+      <role>
+        <qvString>ProfileRole</qvString>
+      </role>
+      <pos>
+        <qvPoint>0 0</qvPoint>
+      </pos>
+      <points>
+        <qvList>
+          <qvPoint>-40 10</qvPoint>
+          <qvPoint>-40 0</qvPoint>
+          <qvPoint>-15 5</qvPoint>
+        </qvList>
+      </points>
+      <unit_normal>
+        <qvPoint>1 0</qvPoint>
+      </unit_normal>
+      <attributes>
+        <qvMap>
+          <qvPair>
+            <qvString>baseline_center</qvString>
+            <qvPoint>-40 5</qvPoint>
+          </qvPair>
+          <qvPair>
+            <qvString>baseline_length</qvString>
+            <qvFloat>10</qvFloat>
+          </qvPair>
+          <qvPair>
+            <qvString>depth</qvString>
+            <qvFloat>25</qvFloat>
+          </qvPair>
+          <qvPair>
+            <qvString>label</qvString>
+            <qvString>p1</qvString>
+          </qvPair>
+          <qvPair>
+            <qvString>n.peak</qvString>
+            <qvFloat>2.0000000000000000e+19</qvFloat>
+          </qvPair>
+          <qvPair>
+            <qvString>polarity</qvString>
+            <qvFloat>-1</qvFloat>
+          </qvPair>
+          <qvPair>
+            <qvString>property</qvString>
+            <qvString>Na</qvString>
+          </qvPair>
+          <qvPair>
+            <qvString>type</qvString>
+            <qvString>Uniform</qvString>
+          </qvPair>
+          <qvPair>
+            <qvString>unit_normal</qvString>
+            <qvPoint>1 0</qvPoint>
+          </qvPair>
+        </qvMap>
+      </attributes>
+    </DopingProfileItem>
+    <DopingProfileItem>
+      <role>
+        <qvString>ProfileRole</qvString>
+      </role>
+      <pos>
+        <qvPoint>0 0</qvPoint>
+      </pos>
+      <points>
+        <qvList>
+          <qvPoint>40 0</qvPoint>
+          <qvPoint>40 10</qvPoint>
+          <qvPoint>15 5</qvPoint>
+        </qvList>
+      </points>
+      <unit_normal>
+        <qvPoint>-1 0</qvPoint>
+      </unit_normal>
+      <attributes>
+        <qvMap>
+          <qvPair>
+            <qvString>baseline_center</qvString>
+            <qvPoint>40 5</qvPoint>
+          </qvPair>
+          <qvPair>
+            <qvString>baseline_length</qvString>
+            <qvFloat>10</qvFloat>
+          </qvPair>
+          <qvPair>
+            <qvString>depth</qvString>
+            <qvFloat>25</qvFloat>
+          </qvPair>
+          <qvPair>
+            <qvString>label</qvString>
+            <qvString>n</qvString>
+          </qvPair>
+          <qvPair>
+            <qvString>n.peak</qvString>
+            <qvFloat>2.0000000000000000e+18</qvFloat>
+          </qvPair>
+          <qvPair>
+            <qvString>polarity</qvString>
+            <qvFloat>1</qvFloat>
+          </qvPair>
+          <qvPair>
+            <qvString>property</qvString>
+            <qvString>Nd</qvString>
+          </qvPair>
+          <qvPair>
+            <qvString>type</qvString>
+            <qvString>Uniform</qvString>
+          </qvPair>
+          <qvPair>
+            <qvString>unit_normal</qvString>
+            <qvPoint>-1 0</qvPoint>
+          </qvPair>
+        </qvMap>
+      </attributes>
+    </DopingProfileItem>
+  </ProfileItems>
+  <AnnotationItems/>
+  <DataSets/>
+  <ViewSettings>
+    <length-unit unit="um"/>
+    <opaque-mode opaque="0"/>
+    <arc-conversion>
+      <arc-to-poly>
+        <qvInt>15</qvInt>
+      </arc-to-poly>
+      <spline-to-poly>
+        <qvInt>6</qvInt>
+      </spline-to-poly>
+    </arc-conversion>
+  </ViewSettings>
+</Device2D>
